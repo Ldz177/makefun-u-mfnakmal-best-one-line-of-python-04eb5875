@@ -9,8 +9,11 @@ Conway's Game of Life — the whole universe in a single line of Python.
 ## Run it
 
 ```sh
-python3 oneliner.py
+python3 main.py
 ```
+
+`main.py` is the entrypoint — it holds exactly the same single line as
+`oneliner.py` (byte-identical), so either file runs the same universe.
 
 Stdlib only, no network, no third-party packages. Watch 100 generations of
 gliders, blinkers and still lifes evolve in your terminal, then get the final
