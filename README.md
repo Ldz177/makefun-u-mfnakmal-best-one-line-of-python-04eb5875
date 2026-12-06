@@ -12,8 +12,9 @@ Conway's Game of Life — the whole universe in a single line of Python.
 python3 main.py
 ```
 
-`main.py` is the entrypoint — it holds exactly the same single line as
-`oneliner.py` (byte-identical), so either file runs the same universe.
+`main.py` is the entrypoint — the single line of Python this entry sends.
+`oneliner.py` holds an earlier variant of the same idea (seed 7, 133 cells
+alive at the end).
 
 Stdlib only, no network, no third-party packages. Watch 100 generations of
 gliders, blinkers and still lifes evolve in your terminal, then get the final
@@ -25,20 +26,20 @@ census of living cells.
 ending is always the same:
 
 ```
-seed 7 · 100 generations · 133 cells alive
+census alive: 100
 ```
 
 ## Why this line is clever
 
 - **One physical line, no `exec` smuggling.** The loop is a list comprehension
-  whose tuple element does three things per generation — print the frame,
-  sleep, and rebind the grid with a walrus — so the program is genuinely a
-  single line, not many lines hidden inside a string.
+  whose `or`-chained element does three things per generation — print the
+  frame, sleep, and rebind the grid in place with `G.__setitem__` — so the
+  program is genuinely a single line, not many lines hidden inside a string.
 - **The rules fit in one expression.** Each cell's next state is
   `(neighbours == 3) or (alive and neighbours == 2)`, with the neighbour
   count computed by a walrus inside the comprehension and the grid wrapped
   into a torus with `%`, so gliders fly off one edge and re-enter the other.
-- **Deterministic, but alive.** Seed 7 keeps 110–190 cells alive through all
+- **Deterministic, but alive.** Seed 0 keeps 63–284 cells alive through all
   100 generations, so every run shows a lively, evolving world instead of
   dying out — and it always ends with a census line.
 
